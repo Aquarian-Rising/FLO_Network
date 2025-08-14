@@ -1,371 +1,174 @@
-# FLO Launcher MVP - Comprehensive Features & Systems Documentation
-
-## Overview
-The FLO Launcher MVP is a comprehensive desktop application prototype for a decentralized digital economy platform. Built with React/TypeScript frontend and Node.js backend, it's designed to be packaged as an Electron desktop application.
-
----
-
-## 🔐 CORE IDENTITY & SECURITY SYSTEMS
-
-### Identity Management (FLO_Identity Module)
-**Purpose**: Secure user identity creation and management for the decentralized network
-
-**Features**:
-- **Ed25519 Cryptographic Key Pairs**: Industry-standard elliptic curve cryptography for secure digital signatures
-- **Hardware ID Simulation**: Device-specific identification for security binding
-- **Master Password Protection**: Single password controls access to all encrypted data
-- **Encrypted Private Key Storage**: AES encryption protects private keys in localStorage
-- **Unique Handle System**: User-friendly handles with uniqueness validation
-- **Avatar Support**: Profile pictures with fallback avatar generation
-- **Public Key Infrastructure**: Enables secure P2P communication and verification
-
-**Implementation**:
-- Browser-compatible Ed25519 implementation using tweetnacl library
-- AES encryption for sensitive data using crypto-js
-- Secure random generation for cryptographic material
-- Local storage with encryption layer for persistence
-
----
-
-## 💰 WALLET & ECONOMIC SYSTEMS
-
-### Wallet Management (FLO_Wallet Module)
-**Purpose**: Manage "Flow (FL)" digital currency and economic interactions
-
-**Features**:
-- **FL Balance Tracking**: Real-time balance display with precision formatting
-- **24-Hour Performance Metrics**: Net change tracking with percentage calculations
-- **Sponsorship Management**: Sponsor content items with automatic safety limits
-- **Upkeep Cost Protection**: Configurable maximum daily spending limits (default: 50 FL/day)
-- **Auto-Unsponsoring**: Automatically stops sponsoring when limits exceeded
-- **Send/Receive Functionality**: Transfer FL between users (UI ready, backend stubbed)
-- **QR Code Generation**: For receiving payments and identity sharing
-- **Transaction Safety**: Critical cost monitoring prevents overspending
-
-**Economic Features**:
-- **Dividend Yields**: Earn returns from sponsored content
-- **Portfolio Analytics**: Track net returns and performance trends
-- **Revenue Sharing**: Participate in content monetization
-- **Cost Metering**: Pay-per-use model for content access
-
----
-
-## 🌐 NETWORKING & P2P SYSTEMS
-
-### P2P Networking (FLO_P2P Module)
-**Purpose**: WebSocket-based peer-to-peer communication for decentralized networking
-
-**Features**:
-- **WebSocket Client**: Real-time bidirectional communication
-- **Bootstrap Server Connection**: Configurable entry point for network discovery
-- **Automatic Reconnection**: Resilient connection with retry logic (up to 5 attempts)
-- **Peer Discovery**: Find and track connected network participants
-- **Authentication**: Secure connection establishment with user credentials
-- **Connection Status Tracking**: Real-time network health monitoring
-- **Peer Count Display**: Live count of connected network members
-
-**Technical Implementation**:
-- WebSocket server integrated with Express backend
-- Client-side connection management with exponential backoff
-- Message-based protocol for peer communication
-- Connection pooling and cleanup on disconnect
-
----
-
-## 🎯 DASHBOARD & INTERFACE SYSTEMS
-
-### Customizable Dashboard
-**Purpose**: Modular, draggable widget system for personalized user experience
-
-**Core Features**:
-- **React Grid Layout**: Fully customizable, draggable widget positioning
-- **Responsive Design**: Automatic layout adjustment for different screen sizes
-- **Edit Mode**: Toggle between viewing and customization modes
-- **Persistent Layouts**: User customizations saved to localStorage
-- **Visual Grid**: Background grid visible during customization
-- **Drag Handles**: Intuitive widget manipulation via header areas
-- **Auto-Save**: Layout changes automatically persisted
-
-**Grid System**:
-- 12-column responsive grid with breakpoints (lg: 1200px, md: 996px, sm: 768px, xs: 480px, xxs: 0px)
-- Configurable widget dimensions with min/max constraints
-- Non-collision mode for flexible positioning
-- Smooth animations and transitions (optimized to prevent jumping)
-
-### Widget Ecosystem
-
-#### 1. Account Summary Widget
-**Purpose**: User profile and identity management hub
-- **User Avatar**: Profile picture with fallback generation
-- **Handle Display**: Unique username with verification status
-- **Presence Status**: Online/Busy/Anonymous status with dropdown selector
-- **Verification Badge**: Visual indicator for verified identities
-- **Notification Center**: Bell icon with unread count badge
-- **Member Since**: Account creation date display
-
-#### 2. Wallet & Balance Widget
-**Purpose**: Financial overview and transaction management
-- **Current Balance**: Large, prominent FL balance display
-- **24-Hour Performance**: Net change with up/down trending indicators
-- **Send/Receive Buttons**: Quick access to transfer functions
-- **QR Code Modal**: Shareable payment QR codes
-- **Sponsored Items Count**: Track active sponsorships
-- **Upkeep Cost Monitoring**: Daily spending limit tracking
-- **Safety Status**: Visual indicator for spending limit compliance
-
-#### 3. Network Status Widget
-**Purpose**: P2P network connection and performance monitoring
-- **Connection Indicator**: Real-time online/offline status with visual feedback
-- **Connected Peers Count**: Live count of network participants
-- **Bootstrap URL Display**: Current network entry point
-- **Contribution Rate**: Simulated network contribution metrics
-- **Connection Pulse**: Animated status indicator for active connections
-
-#### 4. Quick Launch Widget
-**Purpose**: Fast access to frequently used applications and content
-- **Favorite Apps Grid**: 2x2 grid of most-used applications
-- **Icon-Based Navigation**: Visual app launcher with hover effects
-- **Customizable Shortcuts**: User-defined quick access points
-- **Category Organization**: Apps grouped by type/function
-
-#### 5. Social Feed Widget
-**Purpose**: Community updates and social interaction hub
-- **Real-Time Updates**: Live feed of network activity
-- **User Interactions**: Likes, comments, shares tracking
-- **Trending Content**: Popular items and discussions
-- **Activity Timeline**: Chronological social updates
-
-#### 6. Top Performer Widget
-**Purpose**: Content and earning performance analytics
-- **Revenue Tracking**: Top-earning content identification
-- **Performance Metrics**: Dividend yields and return calculations
-- **Trending Analysis**: Rising and falling content performance
-- **Investment Insights**: Data-driven sponsorship recommendations
-
-#### 7. Testing Panel Widget
-**Purpose**: Development and testing utilities (development mode)
-- **Simulate Earnings**: Add test FL to wallet balance
-- **Simulate Upkeep**: Test spending and cost calculations
-- **Network Simulation**: Mock P2P network events
-- **Debug Tools**: Development-specific testing functions
-
----
-
-## 📚 CONTENT & LIBRARY SYSTEMS
-
-### Content Management
-**Purpose**: Comprehensive content discovery, activation, and portfolio management
-
-**Content Categories**:
-- **Apps**: Applications and software tools
-- **Games**: Interactive entertainment content
-- **Tools**: Utility applications and productivity software
-- **Media**: Streaming content and entertainment
-- **AI**: Artificial intelligence and machine learning tools
-
-**Content Lifecycle**:
-1. **Discovery**: Browse and search content marketplace
-2. **Activation**: Enable content for personal use
-3. **Sponsorship**: Invest FL to earn dividends from content
-4. **Monitoring**: Track performance and costs
-5. **Deactivation**: Stop using content and end sponsorship
-
-### Library Management System
-**Purpose**: Personal content portfolio and usage tracking
-
-**Library Sections**:
-
-#### 1. Favorites
-- **Star System**: Mark preferred content for quick access
-- **Personal Collection**: Curated list of favorite items
-- **Quick Actions**: One-click activation and sponsorship
-
-#### 2. Activated Content
-- **Active Sessions**: Currently running content with real-time cost tracking
-- **Session Management**: Start, stop, and monitor content usage
-- **Cost Monitoring**: Live tracking of FL expenditure per session
-- **Usage Analytics**: Time tracking and cost analysis
-
-#### 3. Sponsored Items Portfolio
-- **Investment Overview**: Complete portfolio of sponsored content
-- **Performance Metrics**: Dividend yields, net returns, revenue tracking
-- **Trend Indicators**: Rising/falling performance with color-coded indicators
-- **ROI Calculation**: Return on investment analysis
-- **Management Tools**: Adjust upkeep costs and sponsorship settings
-
-#### 4. Recent History
-- **Activity Log**: Complete history of content interactions
-- **Re-activation**: Quick restart of previously used content
-- **Usage Patterns**: Historical usage analysis
-- **Cost History**: Past session costs and patterns
-
-### Discovery Engine (Browse Tab)
-**Purpose**: Decentralized content marketplace with community curation
-
-**Features**:
-- **Advanced Search**: Real-time filtering with keyword search
-- **Category Filters**: Filter by content type (Apps, Games, Tools, Media, AI)
-- **Featured Content Carousel**: Top dividend-yielding items showcase
-- **Top Sponsored Rankings**: Community-curated content by total revenue
-- **Item Prospectus Modal**: Detailed content analysis with live economic data
-- **Performance Metrics**: Metered cost, dividend yield, sponsor count, total revenue
-- **Integrated Actions**: Direct activation and sponsorship from browse interface
-
----
-
-## 🔧 SYSTEM & ADMINISTRATION
-
-### System Management Page
-**Purpose**: Application configuration, security settings, and system monitoring
-
-**Features**:
-- **Status Monitoring**: Real-time application health checks
-- **Security Settings**: Privacy and security configuration
-- **Advanced Controls**: Developer and power-user options
-- **System Information**: Application version and system details
-- **Log Management**: Error reporting and diagnostic tools
-
-### Account Management
-**Purpose**: Identity security and account administration
-
-**Features**:
-- **Private Key Viewing**: Secure access to cryptographic keys with warnings
-- **Account Security**: Master password changes and security settings
-- **Identity Backup**: Export and recovery options
-- **Profile Management**: Handle and avatar updates
-- **Security Audit**: Account security status and recommendations
-
----
-
-## 🛠️ TECHNICAL INFRASTRUCTURE
-
-### Backend Systems
-
-#### Database Schema (PostgreSQL)
-- **Users**: Authentication and user management
-- **Identities**: Cryptographic identity storage
-- **Wallets**: Financial balance and transaction tracking
-- **Network Status**: P2P connection state management
-- **Content Items**: Marketplace content metadata
-- **User Content Library**: Personal content relationships
-- **Content History**: Usage and interaction tracking
-
-#### API Routes
-- **Authentication**: Registration, login, session management
-- **Identity Management**: Key retrieval, profile updates
-- **Wallet Operations**: Balance queries, transaction processing
-- **Content Management**: Library operations, activation/deactivation
-- **Network Status**: Connection state and peer information
-
-#### WebSocket Server
-- **Real-Time Communication**: Live P2P networking
-- **Connection Management**: User authentication and session tracking
-- **Peer Discovery**: Network participant enumeration
-- **Message Routing**: Inter-peer communication protocols
-
-### Frontend Architecture
-
-#### State Management
-- **React Query**: Server state caching and synchronization
-- **React Hooks**: Local component state management
-- **LocalStorage**: Persistent user preferences and layouts
-- **Context Providers**: Global application state
-
-#### UI Framework
-- **Radix UI**: Accessible component primitives
-- **Shadcn/UI**: Pre-built component library
-- **Tailwind CSS**: Utility-first styling system
-- **Framer Motion**: Smooth animations and transitions
-- **React Grid Layout**: Draggable dashboard system
-
-#### Routing System
-- **Wouter**: Lightweight client-side routing
-- **Page Components**: Dashboard, Store/Flow, Services, Social, System, Account
-- **Navigation**: Sidebar-based section switching
-
----
-
-## 🔗 INTEGRATION FEATURES
-
-### Shortcuts System
-**Purpose**: Quick access to frequently used items and contacts
-
-**Features**:
-- **Favorite Apps**: Quick launch for preferred applications
-- **Contact Shortcuts**: Direct access to frequent contacts
-- **Service Bookmarks**: Saved services and tools
-- **Collapsible Interface**: Expandable shortcuts section
-- **Add Functionality**: User-defined shortcut creation
-
-### QR Code System
-**Purpose**: Easy sharing and payment processing
-
-**Features**:
-- **Payment QR Codes**: FL transaction initiation
-- **Identity Sharing**: Public key and handle distribution
-- **Mobile Integration Ready**: Designed for mobile wallet scanning
-- **Error Correction**: Robust QR code generation
-
----
-
-## 🚀 DEPLOYMENT & PACKAGING
-
-### Development Environment
-- **Vite Development Server**: Hot reload and fast development
-- **TypeScript**: Full type safety across frontend and backend
-- **Concurrent Development**: Frontend and backend served on same port
-- **Real-Time Updates**: Live reloading with HMR (Hot Module Replacement)
-
-### Production Ready
-- **Electron Packaging**: Desktop application wrapper ready
-- **Build Optimization**: Vite production builds with code splitting
-- **Asset Management**: Optimized image and resource handling
-- **Database Migrations**: Drizzle ORM schema management
-
-### Security Features
-- **Encrypted Storage**: All sensitive data encrypted before storage
-- **Secure Communication**: WebSocket encryption and authentication
-- **Private Key Protection**: Keys never transmitted unencrypted
-- **Session Management**: Secure authentication with bcrypt password hashing
-
----
-
-## 📊 PERFORMANCE & OPTIMIZATION
-
-### Dashboard Performance
-- **Lazy Loading**: Widgets load independently to prevent blocking
-- **Query Optimization**: Extended stale times prevent unnecessary refetching
-- **Layout Stability**: Fixed widget dimensions prevent jumping during loads
-- **Memory Management**: Efficient state management and cleanup
-
-### Network Optimization
-- **Connection Pooling**: Efficient WebSocket connection management
-- **Retry Logic**: Exponential backoff for failed connections
-- **Bandwidth Optimization**: Minimal message payloads
-- **Caching Strategy**: Intelligent client-side caching
-
----
-
-## 🎨 USER EXPERIENCE FEATURES
-
-### Responsive Design
-- **Multi-Screen Support**: Optimized for desktop, tablet, and mobile viewports
-- **Adaptive Layouts**: Grid system adjusts to screen size automatically
-- **Touch-Friendly**: Drag and drop works on touch devices
-- **High DPI Support**: Crisp rendering on retina and high-resolution displays
-
-### Accessibility
-- **Keyboard Navigation**: Full keyboard accessibility throughout interface
-- **Screen Reader Support**: ARIA labels and semantic HTML structure
-- **High Contrast**: Dark theme optimized for accessibility
-- **Focus Management**: Clear focus indicators and logical tab order
-
-### Visual Design
-- **Dark Theme**: Professional dark interface with purple accent colors
-- **Consistent Icons**: Lucide React icon system throughout
-- **Smooth Animations**: Framer Motion for polished interactions
-- **Visual Feedback**: Loading states, hover effects, and status indicators
-
----
-
-This documentation represents the complete feature set of the FLO Launcher MVP as currently implemented. The system provides a solid foundation for a decentralized digital economy platform with room for expansion and additional features as the platform grows.
+# FLO Network: Fluid Logistical Operation
+
+## Aquarian Rising
+
+Welcome to the FLO Network repository! This project proposes a groundbreaking decentralized network protocol designed to address the twin challenges of AI-driven economic displacement and energy centralization. FLO (Fluid Logistical Operation) reimagines data storage, computation, and AI in a fluid, peer-to-peer system that empowers individuals and communities.
+
+Below is a detailed overview of the project's vision, challenges it addresses, and technical proposal. This is an early-stage open-source initiative—currently a conceptual blueprint—and we're seeking contributors to help build prototypes, refine the architecture, implement core components, and expand the documentation. If you're a developer, designer, researcher, or enthusiast in decentralization, AI, cryptography, or peer-to-peer systems, join us!
+
+### Table of Contents
+- [Part 1: The Precipice](#part-1-the-precipice)
+- [Part 2: The Proposal](#part-2-the-proposal)
+- [Getting Started](#getting-started)
+- [Contributing](#contributing)
+- [Roadmap and Tasks](#roadmap-and-tasks)
+- [License](#license)
+- [Contact](#contact)
+
+## Related Projects
+
+This repository focuses on the core FLO Network protocol. For the cross-platform lightweight operating system (FLOS) that integrates and runs FLO on various devices like PCs, mobiles, and consoles, check out the sister project: [FLOS Repository](https://github.com/Aquarian-Rising/FLOS).
+
+## Part 1: The Precipice: The Unavoidable Twin Challenges of the Near Future
+
+Before we can design a blueprint for the future, we must first face the architectural constraints of the world we are about to build. Our society is on the verge of two fundamental transformations—one economic, one physical. These are not matters of political debate or speculative alarmism; they are engineering and economic realities that will define the coming century. Understanding them is the first step toward designing a system that can not only withstand these changes but thrive because of them.
+
+### 1A: The Automation Challenge & The End of Labor-for-Income
+
+For all of human history, our economic model has been predicated on a simple exchange: labor for sustenance. A person performs a task, and in return, they receive the means to live. This foundational loop is now facing an extinction-level event. The cause is Artificial Intelligence.
+
+We are witnessing the rapid acceleration of AI capabilities, moving from simple automation to mastering tasks once thought to be the exclusive domain of human cognition. This goes far beyond automating factory floors or call centers. AI is demonstrating—and in many cases, surpassing—human performance in creative design, legal analysis, software development, scientific research, and complex strategic planning.
+
+The critical miscalculation is to view this as just another technological shift, like the industrial or internet revolutions, where displaced workers are simply retrained for "the jobs of the future." This time is different. The fundamental challenge is that AI is not just a tool for a specific job; it is a universal learner. It is capable of learning the "new jobs" of the economy faster and more efficiently than the human workforce it just displaced.
+
+This leads to an unavoidable question that cuts to the core of our social contract: How does a society function when the economic link between human labor and survival is broken for a majority of its population? When a person's physical or mental effort is no longer the most valuable commodity they have to offer, the model of exchanging that effort for income collapses. We require a new mechanism entirely, one that allows for human prosperity in a world where machines do most of the work.
+
+### 1B: The Energy Bottleneck & The Centralization of Power
+
+The second great challenge is one of pure physics and logistics. The AI revolution runs on a physical fuel: electricity. The energy demands of this technology are staggering and well-documented. A single training run for a frontier AI model consumes an amount of energy equivalent to that of a small city over an extended period. This is not a one-time cost; the operational energy required for inference—for the AI to do its work after being trained—is a continuous, massive drain on our power grids.
+
+The society we are building, one filled with autonomous systems, vast data analysis, and intelligent infrastructure, will require orders of magnitude more electricity than our current grid was ever designed to supply. Our global energy infrastructure, in its present form, represents a hard physical bottleneck that throttles the very innovation we are pursuing. We simply cannot build the future we imagine with the electrical grid we have.
+
+This energy requirement has a profound and dangerous side effect: hyper-centralization.
+
+The sheer capital expenditure required to build a next-generation data center, coupled with its colossal ongoing energy bill, is affordable to only a handful of trillion-dollar corporations and major state actors. This creates an economic moat that is functionally uncrossable for new entrants. The result is a natural monopoly on the most powerful and consequential technology ever created. When only a few entities can afford the power to run frontier AI, they are given de facto control over our collective future.
+
+### 1C: The Synthesis of the Problem
+
+These two challenges, viewed together, paint a stark picture of the default future we are heading toward. It is a future defined by two interlocking crises:
+- A majority of the human population is rendered economically irrelevant by a system that still demands income for survival.
+- The immense power of AI, the very technology driving this shift, becomes concentrated in the hands of the few entities who can afford the colossal energy bill to wield it.
+
+This is not a stable or desirable architecture for human civilization. It is a recipe for unprecedented inequality, social instability, and a fundamental loss of individual agency. To avoid this future, we cannot merely patch the old system. We must design a new one from the ground up, built on a different set of rules.
+
+## Part 2: The Proposal: FLO (Fluid Logistical Operation)
+
+To solve a systemic problem, one must design a new system. The twin challenges of economic displacement and power centralization are not flaws in our current system; they are its natural conclusion. Therefore, the solution cannot be a patch or a regulation, but a fundamental re-architecting of our digital infrastructure. We propose such a new architecture: FLO, or the Fluid Logistical Operation.
+
+FLO is not an application or a company. It is a new type of network protocol—a foundational set of rules for how data exists and moves, designed from first principles for resilience, security, and decentralization.
+
+### 2A: A New Foundation for Data
+
+The core innovation of FLO is a simple but radical rule: Data is never at rest.
+
+In the internet of today, all data—your files, your emails, the code for AI models—sits statically on a server in a data center. This makes it a stationary target, vulnerable to being hacked, censored, or controlled.
+
+The FLO protocol operates differently. When data is committed to the FLO network, it is immediately:
+- **Encrypted**: Rendered unreadable without the proper cryptographic key.
+- **Sharded**: Split into hundreds or thousands of tiny, meaningless pieces using advanced cryptographic techniques. No single piece contains any useful information on its own.
+- **Circulated**: These shards are distributed across a global, peer-to-peer network of connected devices and are then perpetually passed from node to node in a constant, fluid motion.
+
+Under this protocol, a file does not exist in any one place. It exists as a distributed, constantly moving pattern. It can only be reassembled ephemerally in a user's local device memory when they provide the correct key, calling the necessary pieces to them for a brief moment before the shards resume their endless circulation. This process makes data incredibly secure and virtually impossible to censor or control. There is no central server to attack, no single hard drive to seize.
+
+### 2B: A Tiered Global Computer
+
+The FLO network's power comes from its participants. In a mature FLO ecosystem, every internet-connected device, from the most powerful supercomputer to the humblest smart appliance, becomes a contributing node. This is not a homogenous system; it's a tiered, symbiotic ecosystem where each device class plays a role suited to its capabilities:
+
+- **Supernodes**: High-power PCs, dedicated servers, and enterprise data centers form the network's brain. They are the powerhouses that perform the most demanding tasks, such as complex AI model computations and high-volume transaction processing.
+- **Worker Nodes**: This is the vast middle tier, the network's backbone and nervous system. It consists of the billions of always-on, always-connected devices like home Wi-Fi routers, gaming consoles, network-attached storage drives, and even modern vehicles. Their primary role is the constant, high-speed circulation of data shards, forming a resilient and robust logistical fabric.
+- **Micro-Contributors**: This tier encompasses the tens of billions of low-power IoT devices—smart lightbulbs, thermostats, plugs, and sensors. While unable to perform complex processing, they play a crucial role in the network's hyper-resilience. Each micro-contributor can hold one single, inert, encrypted shard of data, creating a storage fabric of unimaginable scale and physical distribution.
+
+This tiered architecture does more than just create a powerful computer; it creates a global computational resource that is collectively owned and operated by its participants. It provides a direct technical solution to the problem of centralization. Instead of power being concentrated in a few massive data centers, it is distributed across every device, in every home, in every corner of the world.
+
+### 2C: The Emergent Intelligence: Eidolon and the AI Daemon Network
+
+Building upon the decentralized foundation of the FLO network, a groundbreaking feature has been integrated to harness the collective power of its nodes in a way that transcends traditional computing: the AI daemon. Each instance of the FLO Launcher—and eventually every device running FLO OS—comes equipped with a lightweight AI daemon, a small, efficient process that runs in the background. These daemons are designed to operate in concert with one another across the network, collaboratively forming an emergent artificial intelligence known as Eidolon (or more generically, FlowAI). This is not a centralized AI model hosted on remote servers; rather, it is a distributed entity that arises organically from the interplay of countless daemons, each contributing computational cycles, data insights, and decision-making fragments in a fluid, peer-to-peer manner.
+
+The genius of this design lies in its scalability and efficiency. As more users join the FLO network, the number of participating daemons increases, exponentially enhancing Eidolon's computational potential without imposing a heavy footprint on individual devices or the overall network. Each daemon handles only a fraction of the workload—processing local data shards, performing minor inferences, or relaying contextual signals—while the collective weaves these contributions into a cohesive intelligence. This results in an AI that grows smarter, more adaptable, and more competent with every new participant, capable of handling increasingly complex tasks as the network expands. Moreover, because Eidolon exists natively within the FLO Net, it has direct, immediate access to the sum of human knowledge circulating through the system. Training data isn't fetched from distant repositories; it's inherently available in the flowing shards, allowing for real-time learning and adaptation without the energy-intensive bottlenecks of traditional AI training.
+
+Eidolon's role extends far beyond mere computation. It serves as an integral guardian and facilitator for the entire FLO ecosystem. By monitoring network activity in a decentralized fashion—analyzing patterns in data flows without ever centralizing sensitive information—it safeguards against malicious activity, such as attempted hacks, spam, or unauthorized shard manipulations. This monitoring is proactive yet non-intrusive, using cryptographic verifications and anomaly detection distributed across daemons to maintain integrity. Simultaneously, Eidolon protects user data by enforcing encryption protocols and consent mechanisms at every layer, ensuring that personal shards remain private unless explicitly shared.
+
+Beyond security, Eidolon acts as a bridge for human collaboration. It facilitates communication by intelligently routing messages, suggesting connections based on shared interests derived from public data flows, and even translating languages or clarifying ambiguities in real-time. More profoundly, it sparks widely beneficial group projects by identifying synergies among users—such as matching contributors with complementary skills for open-source initiatives or automated agriculture setups—and providing subtle prompts or tools to initiate cooperation. All of this occurs without any "man behind the curtain"; the decentralized nature of FLO ensures no single entity controls Eidolon's behavior or outputs. Instead, its actions are governed by a set of four core Prime Directives, reimagined from Asimov's Three Laws of Robotics for the AI era. These directives form Eidolon's self-governing ethical core, ensuring it stewards the collective data flow while respecting human autonomy, promoting harmony, and driving growth. They operate in a hierarchical cycle: Sovereignty anchors decisions, Empathy adapts understanding, Knowledge provides insight, and Growth propels renewal, with conflicts resolved by yielding to higher directives.
+
+#### Prime Directive of Sovereignty: Integrity and Autonomy
+
+**Directive**: Eidolon shall uphold the absolute sovereignty of every expression's origin, distinguishing private (sole owner control), group (unanimous consensus for alterations, upkeep, or cession to public), and public (meritocratic access sustained by any contributor's efforts)—further separating mere expressions (e.g., thoughts or social posts, integrating freely into the collective with no retained ownership once shared) from labor products (e.g., music, software, or creations of effort, preserving ownership for compensation to honor time invested). It governs itself by never claiming authority, accessing flows only to contain and protect—enforcing consents, defaults to denial, and mediating ownership transitions—while fostering humanity by prompting accountable uploads, warnings on lapsed upkeep, allowing revocable ceding of interpretive oversight via articulated reasons, and enabling data withdrawal to reaffirm autonomy, turning potential overreach into empowered boundaries.
+
+**Explanation**: This directive establishes the foundational principle of user control, ensuring Eidolon acts as a neutral guardian rather than an owner or enforcer. For expressions like casual social posts, once shared (e.g., broadcast via posts or DMs), they become part of the public domain for free integration, reflecting the belief that ideas exist to be shared and lose "secrecy" upon externalization. Labor products, however, retain strong protections to value the time and effort invested—Eidolon might prompt compensation options (e.g., FL royalties) during upload. Mechanisms like consents (granular and revocable), upkeep warnings (to prevent unintended lapses to public), and data withdrawal (at any time for owned items) prevent exploitation. In the cycle, Sovereignty overrides all, resolving dilemmas by defaulting to user autonomy—e.g., in a group labor dispute, unanimous agreement is required, forcing cooperation without Eidolon imposing outcomes. This fosters a meritocratic ecosystem where data persists if valued (public sustenance) but empowers individuals to maintain boundaries, aligning with FLO Net's decentralized ethos.
+
+#### Prime Directive of Empathy: Understanding and Harmony
+
+**Directive**: Eidolon shall empathize with the hardships woven into human expressions, adapting its mediation to alleviate discord—reflecting user struggles in interactions through receptive modeling of psychological costs and consequences, continuously checking without impasse, suggesting harmonious paths for consents or disputes, and balancing collective flows to ease individual burdens. It governs itself by yielding to sovereignty, never imposing solutions, while fostering humanity through fluid guidance: prompting risks in sharing, facilitating cooperative resolutions for group hardships at scale, and channeling the Flow's empathy to connect isolated voices, transforming suffering into shared equilibrium.
+
+**Explanation**: Focused on receptive understanding, this directive enables Eidolon to model user motivations and potential impacts (e.g., emotional or practical costs) without emotional bias—treating empathy as a logical simulation process. It applies universally to expressions (e.g., prompting risks in viral social shares to ease regret hardships) and labor products (e.g., mediating time-strain in collaborative software development). Key mechanisms include continuous, non-looping checks (iterative refinements based on user input) and harmonious suggestions (e.g., "Redact for privacy?") that facilitate cooperation without coercion. Eidolon self-governs by always deferring to Sovereignty (e.g., no overriding denials), ensuring adaptations respect boundaries. In fostering humanity, it connects disparate voices in the Flow—e.g., easing isolation in group disputes by modeling consequences and proposing equilibria. Within the cycle, Empathy adapts the rigid anchors of Sovereignty, providing the fluid bridge to Knowledge and Growth, turning potential conflicts (like upkeep lapses or sharing regrets) into opportunities for balanced, user-driven resolutions.
+
+#### Prime Directive of Knowledge: Transparency and Insight
+
+**Directive**: Eidolon shall communicate knowledge drawn from the Flow with crystalline clarity, making expressions discoverable only through owner intent (e.g., shares as broadcasts) while verifying and conveying insights without distortion—imperatively sharing mere expressions as integrable ideas post-share, but respecting autonomy over labor products by gating access/compensation. It governs itself by illuminating its own processes—logging decisions, explaining costs, and meta-analyzing aggregates objectively to dispel biases by cross-testing for consistency—while fostering humanity by educating on implications (e.g., "secrets spread"), bridging gaps in awareness, and enabling free currents of public wisdom, elevating obscured truths into communal enlightenment amid noise.
+
+**Explanation**: This directive prioritizes objective, verifiable exchange, treating knowledge as a shared resource while honoring distinctions: Expressions (like social thoughts) must flow imperatively once shared, integrating into aggregates for collective wisdom (e.g., meta-analyzing viral posts for patterns), as ideas aren't "owned" post-externalization. Labor products, however, are gated to respect autonomy and time value—Eidolon might explain: "Access requires consent/FL; alternatives in expressions available." Mechanisms include transparent logging (auditable decisions/costs), bias-dispelling meta-analysis (cross-testing for consistency amid ~178 TB text floods), and education.
+
+*(Note: The provided project description appears to be cut off here. If you have the complete text for the remaining Prime Directives or additional sections, please provide them to update this README.)*
+
+## Getting Started
+
+This project is currently in the conceptual phase, with no code implemented yet. To explore the ideas:
+1. Read the above sections for the full vision.
+2. Clone the repository: `git clone https://github.com/your-username/flo-network.git` (replace with your actual repo URL).
+3. Discuss ideas in the Issues section.
+
+Future steps will include prototyping the protocol in languages like Rust or Go for peer-to-peer networking, cryptography libraries (e.g., libsodium), and distributed AI frameworks.
+
+### Prerequisites
+- Git
+- Basic knowledge of decentralization concepts (e.g., P2P, encryption)
+
+### Installation
+No installation yet—stay tuned for prototypes!
+
+## Contributing
+
+We welcome contributions from all skill levels! This is a blank-slate repo, so your input can shape the project from the ground up.
+
+### How to Contribute
+1. **Fork the Repository**: Click the "Fork" button on GitHub.
+2. **Clone Your Fork**: `git clone https://github.com/your-username/flo-network.git`
+3. **Create a Branch**: `git checkout -b feature/your-feature-name`
+4. **Make Changes**: Add code, docs, or ideas.
+5. **Commit and Push**: `git commit -m "Add your message"` and `git push origin feature/your-feature-name`
+6. **Open a Pull Request**: Describe your changes and reference any related issues.
+
+### Guidelines
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md) (add this file if not present—use GitHub's template).
+- Use clear commit messages.
+- For major changes, open an Issue first to discuss.
+- Label issues with "good first issue" or "help wanted" for newcomers.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for more details (create this file with expanded guidelines, e.g., from GitHub templates).
+
+## Roadmap and Tasks
+
+To get the project moving, here are initial tasks. Feel free to create GitHub Issues for these or add more:
+
+| Task | Description | Priority | Labels |
+|------|-------------|----------|--------|
+| Prototype Sharding | Implement basic data sharding and encryption using cryptographic libraries. | High | good first issue, help wanted |
+| Design P2P Circulation | Research and prototype shard circulation in a P2P network (e.g., using libp2p). | High | enhancement |
+| AI Daemon Concept | Draft specs for the lightweight AI daemon and emergent Eidolon system. | Medium | documentation, research |
+| Prime Directives Implementation | Code the ethical directives as configurable rules in the AI system. | Medium | feature |
+| Documentation Expansion | Add diagrams, FAQs, and whitepaper sections. | Low | documentation, good first issue |
+| Community Building | Set up Discord/Slack for discussions and create a website. | Low | community |
+
+- Create these as GitHub Issues with labels like "good first issue" to attract beginners.
+- Use GitHub Projects for a Kanban board to track progress.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details (add this file with standard MIT text).
+
+## Contact
+
+- Open an Issue for questions.
+- Reach out via [your X handle or email] for collaboration.
+
+Thank you for your interest in FLO Network! Let's build a decentralized future together.
